@@ -2,47 +2,132 @@
 Arxiu de programes que vaig fer fa uns anys per a l'HP Prime durant el GETI i el MUEI a la UPC. Més info a la bona gent de l'[Assemblea ETSEIB](https://www.instagram.com/assembleaetseib/)
 
 ## Aplicacions
-Només cal arrossegar la carpeta NomAplicació.hpappdir a “Application Library” amb la calculadora connectada a l’ordinador amb el software HP Connectivity Kit disponible a [Software - HP Prime](https://updates.moravia-consulting.com/) 
+Només cal arrossegar la carpeta `NomAplicació.hpappdir` a “Application Library” amb la calculadora connectada a l’ordinador amb el software HP Connectivity Kit disponible a [Software - HP Prime](https://updates.moravia-consulting.com/) 
 
 | Aplicació | Assignatura | Explicació |
 |---|---|---|
 | Thèvenin-Càrrega | Electrotècnia | Resol l’equació ![equation](https://fxtex.codecogs.com/svg.image?U%5E4%2BU%5E2%20%5C%282RP%2B2XQ-E%5E2%20%5C%29%2B%5C%28R%5E2%2BX%5E2%20%5C%29%5C%28P%5E2%2BQ%5E2%20%5C%29%3D0) <br> S’han d’introduir els valors de tot menys del que busquem, que se li ha de posar una llavor (valor al voltant del qual es buscarà la solució), i apretar el botó “Solve” de la pantalla. | 
 | Moody | Mecànica de Fluids | És equivalent a l’àbac de Moody. Es pot calcular el coeficient de fracció lineal per a flux laminar, turbulent i en canonada llisa. També es pot calcular el nombre de Reynolds. [Crèdits originals](https://www.youtube.com/watch?v=kJFpDY-Yq78), adaptat. |
-| Aletes | Termotècnia | Permet calcular:<br>  - θ(x) en aletes infinites, amb extrem fixat, aïllat o amb convecció.<br>  - Potència total en aletes infinites, amb extrem fixat, aïllat o amb convecció.<br>  - Potència en x, q(x), en aletes infinites, amb extrem fixat, aïllat o amb convecció.<br>  - Potència dissipada per convecció fins a la coordenada x en aletes infinites, amb extrem fixat, aïllat o amb convecció.<br>  - Eficiències ηf d’aletes rectangulars (infinites, amb extrem fixat, aïllat o amb convecció), triangulars, parabòliques, còniques i anulars (de dues maneres).<br>  - Àrees Af d’aletes rectangulars, triangulars, parabòliques, còniques i anulars.<br>A més, es pot accedir a les funcions que calculen aquestes cinc coses amb el botó «Caixa d’eines» → App → Aletes → Program. AI: aleta infinita; EF: extrem fixat; EA: extrem aïllat; CE: convecció a l’extrem. Les funcions es poden utilitzar dins de solve(), integrals, etcètera. L’ordre dels paràmetres és el mateix que es mostra a l’app. Va bé apuntar-se’l al formulari. |
-
-
+| Aletes | Termotècnia | Permet calcular:<ul><li> θ(x) en aletes infinites, amb extrem fixat, aïllat o amb convecció.</ul></li> <ul><li> Potència total en aletes infinites, amb extrem fixat, aïllat o amb convecció.</ul></li> <ul><li> Potència en x, q(x), en aletes infinites, amb extrem fixat, aïllat o amb convecció.</ul></li> <ul><li> Potència dissipada per convecció fins a la coordenada x en aletes infinites, amb extrem fixat, aïllat o amb convecció.</ul></li> <ul><li> Eficiències η<sub>f</sub> d’aletes rectangulars (infinites, amb extrem fixat, aïllat o amb convecció), triangulars, parabòliques, còniques i anulars (de dues maneres).</ul></li> <ul><li> Àrees Af d’aletes rectangulars, triangulars, parabòliques, còniques i anulars.</ul></li>A més, es pot accedir a les funcions que calculen aquestes cinc coses amb el botó «Caixa d’eines» → App → Aletes → Program. AI: aleta infinita; EF: extrem fixat; EA: extrem aïllat; CE: convecció a l’extrem. Les funcions es poden utilitzar dins de `solve()`, integrals, etcètera. L’ordre dels paràmetres és el mateix que es mostra a l’app. Va bé apuntar-se’l al formulari. Si prefereixes només aquest mètode pots instal·lar-te directament el [programa d'Aletes](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Aletes.hpprgm), sense la intertfície d'aquesta aplicació.|
 
 ## Programes
-S’introdueixen a la calculadora igual que les aplicacions però arrossegant els fitxers .hpprgm a “Programs” enlloc d’a “Application Library”
+S’introdueixen a la calculadora igual que les aplicacions però arrossegant els fitxers `.hpprgm` a “Programs” enlloc d’a “Application Library”
 
-### Aire i aigua (Termotècnia)
+### [Aire i aigua (Termotècnia)](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Aire%20i%20aigua.hpprgm)
+Implementa propietats de l'aire i l'aigua
 
+* Per a l'aire **_A** (P en pascals, T en kelvin): <br>
+    ![equation](https://fxtex.codecogs.com/svg.image?%5Cbegin%7Bmatrix%7D%5Crho%3D3%2C484%5Cfrac%7BP%5Ccdot%2010%5E%7B-3%7D%7D%7BT%7D%26%20c_%7Bp%3D1004%7D%5C%5C%20%5Clambda%3D%5Cleft%283%2C807%2B0%2C074T%5Cright%29%5Ccdot%2010%5E%7B-3%7D%26%20%5Cmu%3D%5Cleft%282%2C469%2B0%2C0536T%2B%5Cfrac%7BP%5Ccdot%2010%5E%7B-3%7D%7D%7B8280%7D%5Cright%29%5Ccdot%2010%5E%7B-6%7D%5Cend%7Bmatrix%7D)
 
-### AssMaq (Assaig de Màquines)
+    I també el nombre de Prandtl Pr = μc<sub>p</sub>/λ. L’ordre dels paràmetres és primer P (si n’hi ha a la fórmula, si no res) i després T
+* Per a l’aigua **_W** (T en kelvins):<br>
+    ![equation](https://fxtex.codecogs.com/svg.image?c_p%3D2820%2B11%2C87T-0.03502T%5E2%2B3%2C599%5Ccdot10%5E%7B-5%7DT%5E3%20%5C%5C%20%5Clambda%3D-0.3835%2B0.00525T-6.265%5Ccdot10%5E%7B-6%7DT%5E2%20%5C%5C%20%5Crho%3D741%2C966%2B1%2C9613T-0%2C00371211T%5E2%20%5C%5C%20%5Clog_%7B10%7D%5Cmu%3D-13%2C37%2B%5Cfrac%7B1830%7D%7BT%7D%2B0%2C0197T-1%2C47%5Ccdot10%5E%7B-5%7DT%5E2)
 
+    I també el nombre de Prandtl Pr = μc<sub>p</sub>/λ. L’únic paràmetre és la temperatura, que va en kelvin.
 
-### Control Automàtic
+### [AssMaq](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/AssMaq.hpprgm) (Assaig de Màquines)
+| Programa | Explicació |
+| --- | --- |
+| AliasfN | Calcula les n freqüències imatge (*aliasing*). Arguments: <ul><li>fN, la freqûència de Nyquist</li></ul> <ul><li>f, la freqüència de la senyal original</li></ul> <ul><li> n, el nombre de parelles d'alies a calcular</li></ul>|
 
+### [Control Automàtic](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Control%20Autom%C3%A0tic.hpprgm)
+| Programa | Explicació |
+| --- | --- |
+| LGA | Retorna els pols, els zeros, σ<sub>A</sub>, Φ, els punts d’intersecció amb Im{z}, els punts d’intersecció amb el cercle unitari, i els d’arribada/separació de l’eix Re{z}, amb les kc a cada punt. Tot el necessari per dibuixar-se el LGA. Arguments: <ul><li>G(x): la funció de transferència de la planta (sense cap k) amb x en comptes de z</li></ul> <ul><li> მ(-1/G(x))/მx</li></ul> |
+| Fase  | Retorna la fase d’un nombre complex. Útil per fer solve(-180º=Fase(zd-zc)+Fase(...)+...) on has d’esbrinar algun pol o zero. Arguments:<ul><li> x </ul></li>|
 
-### Electrotècnia
+### [Control de Processos](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Control%20de%20Processos.hpprgm)
+| Programa | Explicació |
+| --- | --- |
+| FT | Retorna la funció de transferència en espai de Laplace a partir de les quatre matrius de la descripció  d’espai d’estats, utilitzant la fórmula G(s)=C·(sI-A)<sup>-1</sup>·B+D. Arguments: <ul><li>A (matriu)</li></ul> <ul><li>B (vector columna)</li></ul> <ul><li>C (vector fila)</li></ul> <ul><li>D (normalment 0)</li></ul> |
+| kstar | Retorna el guany de precompensació k* = -(C·(A-B·k)<sup>-1</sup>·B)<sup>-1</sup>; Arguments:<ul><li>A (matriu)</li></ul><ul><li>B (vector columna)</li></ul><ul><li>C (vector fila)</li></ul><ul><li>k (vector fila)</li></ul> |
+| bilitat | Retorna la matriu de controlabilitat o la matriu d’observabilitat, depenent del segon argument que li passis. Arguments: <ul><li>A (matriu)</li></ul><ul><li>B (vector columna) per obtenir la matriu de controlabilitat **o** C (vector fila) per obtenir la matriu d’observabilitat </li></ul>|
+| Ccl | Retorna la funció de transferència del controlador en llaç tancat equivalent a un controlador per realimentació d’estats observats per Luenberger, seguint la fórmula C(s) = k·(s·I-A+L·C+B·k)<sup>-1</sup>·L. Arguments: <ul><li>A (matriu) </li></ul><ul><li>B (vector columna)</li></ul><ul><li>C (vector fila)</li></ul><ul><li>k (vector fila)</li></ul><ul><li>L (vector columna)</li></ul> |
+| PolinomiCar | Retorna, ordenats, els coeficients del polinomi carecterístic d’una matriu M (per exemple, si M = A-Bk i en el vector k utilitzem variables, podrem igualar el resultat al polinomi carecterístic desitjat fàcilment). Arguments: <ul><li>M (matriu)</ul></li> |
+| Φt | Retorna la matriu de transcisió d’estats en termes de t, donada la matriu A de la descripció en espai d’estats del sistema. Φ(t) = ℒ <sup>-1</sup>{(s·I-A)<sup>-1</sup>} = e<sup>At</sup>. Arguments: <ul><li>A (matriu) </ul></li> |
 
+### [Electrotècnia](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Electrot%C3%A8cnia.hpprgm)
+Desenvolupat en col·laboració amb n'Arnau Omedes.
+| Programa | Explicació |
+| --- | --- |
+| TENS | Paràmetres de la funció, en ordre:<ul><li>matriu d’admitàncies de nus</li></ul><ul><li>vector incògnites en columna (recomano x, y, z)</li></ul><ul><li>vector columna que té funcions de x, y i z (s’ha de fer servir la funció `CONJ()` segurament)</li></ul><ul><li>Llavor per a les solucions, és a dir, tensió del generador</li></ul>[Exemple](https://docs.google.com/document/d/e/2PACX-1vQTOfPilsH22_TD87C2kHVYJJGpfavlGmhWt5VmoOSCZW95_FuOMV_Ir-2KMxMOuGUXsyohLQgskyu7/pub) |
+| Practica5 | Serveix per a calcular la matriu de la següent equació<br>![equation](https://fxtex.codecogs.com/svg.image?%5Cbegin%7Bbmatrix%7D%5Cunderline%7Bu%7D_%7B1%7D%5C%5C%5Cunderline%7Bi%7D_1%20%5Cend%7Bbmatrix%7D%3D%5Cbegin%7Bbmatrix%7D1%2B%5Calpha%5Cunderline%7Bz%7D%5Cunderline%7By%7D_%7B%5Cmathrm%7BFe%7D%7D%26%20%5Cunderline%7Bz%7D%2B%5Calpha%20%5Cunderline%7Bz%7D%281-%5Calpha%29%5Cunderline%7Bz%7D%5Cunderline%7By%7D_%7B%5Cmathrm%7BFe%7D%7D%5C%5C%20%5Cunderline%7By%7D_%7B%5Cmathrm%7BFe%7D%7D%26%201%2B%281-%5Calpha%29%5Cunderline%7Bz%7D%5Cunderline%7By%7D_%7B%5Cmathrm%7BFe%7D%7D%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7D%5Cunderline%7Bu%7D_%7B2%7D%5C%5C-%5Cunderline%7Bi%7D_2%5Cend%7Bbmatrix%7D)<br>Estalvia molt de temps a la pràctica 5. Els paràmetres i el seu ordre són:<ul><li>α</li></ul><ul><li>y<sub>Fe</sub></li></ul><ul><li>z</li></ul> |
+| TriNoSim | Serveix per calcular les intensitats de línia i la potència total a partir d’un triangle d’impedàncies no simètric aïllat. Per defecte entén que les tensions de línea tenen angles [30º,-90º,150ºl]. Si hi ha un desfasament es pot entrar la Ulin amb la seva fase, i es sumarà a les tres anteriors. Els paràmetres i el seu ordre són: <ul><li>Z vector columna [Z<sub>AB</sub>, Z<sub>BC</sub>, Z<sub>CA</sub>]</li></ul><ul><li>Ulin tensió de línia (normalment 400V angle 0)</li></ul>  |
+| EstrNoSim | Serveix per calcular les intensitats de línia i la potència total a partir d’una estrella d’impedàncies no simètrica aïllada, tinguent en compte que hi ha cable i impedància des del centre de l’estrella al neutre. Si no hi ha impedància en el neutre hem de posar 10<sup>100</sup> a la Z<sub>n</sub>, així el cable serà de resistència infinita i la I<sub>n</sub> serà 0. Per defecte entén que les tensions de fase tenen angles angles [0º, -120º, 120º]. Si hi ha un desfasament es pot entrar la U<sub>lin</sub> amb la seva fase, i la es sumarà a les tres anteriors. Els paràmetres i el seu ordre són: <ul><li>Z vector columna [Z<sub>AB</sub>, Z<sub>BC</sub>, Z<sub>CA</sub>]</li></ul><ul><li>Ulin tensió de línia (normalment 400V angle 0) </li></ul><ul><li> Z<sub>n</sub></li></ul>|
+| PL | Retorna la impedància resultant de dues impedàncies en paral·lel. |
 
-### OiS (Optimització i simulació)
+### [OiS](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/OiS.hpprgm) (Optimització i simulació)
+| Programa | Explicació |
+| --- | --- |
+| BoxMuller | Aplica la fórmula del sinus de Box-Müller per a trobar una t ~ N(0, 1). **<ins>Cal tenir la calculadora en radians!!!!!!</ins>** Arguments:<ul><li>y’</li></ul><ul><li>y’’</li></ul> |
+| Bernoulli | Retorna 1 si el primer argument és més gran o igual que el segon. Arguments:<ul><li>p</li></ul><ul><li>y</li></ul> |
+| Uniforme | Retorna un nombre uniformement distribuït entre a i b, segons y. Arguments:<ul><li>a</li></ul><ul><li>b</li></ul><ul><li>y</li></ul> |
+| Exponencial | Retorna un nombre que segueix una llei exponencial segons y. Arguments:<ul><li>λ</li></ul><ul><li>y</li></ul> |
+| Erlang-k | Retorna un nombre distribuït segons una llei Erlang-k de mitjana μ, on k és determinat pel nombre de ys que se li passen a la funció. Arguments: <ul><li>μ</li></ul><ul><li>[y<sub>1</sub>  y<sub>2</sub>  y<sub>3</sub> … y<sub>k</sub>]</li></ul> |
+| Binomial | Retorna un nombre distribuït segons una llei Binomial(n, ω). Se li han de passar n ys. Arguments: <ul><li>μ</li></ul><ul><li>ω</li></ul><ul><li>[y<sub>1</sub>  y<sub>2</sub>  y<sub>3</sub> … y<sub>k</sub>]</li></ul> | |
+| Pois | Retorna un nombre distribuït segons una llei de Poisson de paràmetre λ. Arguments:<ul><li>λ</li></ul><ul><li>y</li></ul> |
+| Triang | Retorna un nombre distribuït per una llei triangular segons y. Arguments:<ul><li>a</li></ul><ul><li>b</li></ul><ul><li>c</li></ul><ul><li>y</li></ul> |
 
+### [Radiació](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Radiacio.hpprgm) (Termotècnia)
+Desenvolupat en col·laboració amb en Gerard Mercadé.
+| Programa | Explicació |
+| --- | --- |
+| F0λ | Funció de radiació entre 0 i la longitud d’ona λ (en metres!) a una temperatura T (en Kelvin). Arguments: <ul><li>λ</li></ul><ul><li>T</li></ul> |
+| Fλ1λ2 | Funció de radiació entre les longituds d’ona λ1 i λ2 (en metres!) a una temperatura T (en Kelvin). Arguments: <ul><li>λ<sub>1</sub></li></ul><ul><li>λ<sub>2</sub></li></ul><ul><li>T</li></ul> |
+| Iteracio | Donades els factors de visió (F), les emissivitats (Ɛ), les temperatures (R)  i les longituds d’ona entre les que es treballa, es realitzen els càlculs de les funcions de radiació (ΔF), els poders emissors (E), les radiositats (J), les irradiacions (G) i els fluxos (q/A), tot en W/m<sup>2</sup>. S’hi ha d’entrar: <ul><li>Visio: Factors de visió. És una matriu n·n amb les F<sub>ij</sub>.</li></ul><ul><li>Ɛ: Vector columna amb les emissivitats al rang estudiat. En cas de les superfícies negres són 1 i, en les blanques, 0.</li></ul><ul><li>T: Vector columna amb les temperatures de les superfícies,  en K.</li></ul><ul><li>λinicial: Longitud d’ona a l’inici de la franja, en m. Ha de ser igual o superior a 0.</li></ul><ul><li>λfinal: Longitud d’ona al final de la franja, en m. Si és fins a ∞, escriu un nombre prou alt (100).</li></ul> |
+| Part1Iter i Part2Iter | Funcions auxiliars |
 
-### Radiació (Termotècnia)
+### [TMA](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/TMA.hpprgm) (Tecnologia del Medi Ambient i Sostenibilitat)
+| Programa | Explicació |
+| --- | --- |
+| AfecProbit | Funció que retorna el tant per u d’afectats quan se li dona la Y calculada amb les equacions Probit. És equivalent a la taula següent: <table><thead><tr><th>%</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead><tbody><tr><th>0</th><td></td><td>2,67</td><td>2,95</td><td>3,12</td><td>3,25</td><td>3,36</td><td>3,45</td><td>3,52</td><td>3,59</td><td>3,66</td></tr><tr><th>10</th><td>3,72</td><td>3,77</td><td>3,82</td><td>3,87</td><td>3,92</td><td>3,96</td><td>4,01</td><td>4,05</td><td>4,08</td><td>4,12</td></tr><tr><th>20</th><td>4,16</td><td>4,19</td><td>4,23</td><td>4,26</td><td>4,29</td><td>4,33</td><td>4,36</td><td>4,39</td><td>4,42</td><td>4,45</td></tr><tr><th>30</th><td>4,48</td><td>4,50</td><td>4,53</td><td>4,56</td><td>4,59</td><td>4,61</td><td>4,64</td><td>4,67</td><td>4,69</td><td>4,72</td></tr><tr><th>40</th><td>4,75</td><td>4,77</td><td>4,80</td><td>4,82</td><td>4,85</td><td>4,87</td><td>4,90</td><td>4,92</td><td>4,95</td><td>4,97</td></tr><tr><th>50</th><td>5,00</td><td>5,03</td><td>5,05</td><td>5,08</td><td>5,10</td><td>5,13</td><td>5,15</td><td>5,18</td><td>5,20</td><td>5,23</td></tr><tr><th>60</th><td>5,25</td><td>5,28</td><td>5,31</td><td>5,33</td><td>5,36</td><td>5,39</td><td>5,41</td><td>5,44</td><td>5,47</td><td>5,50</td></tr><tr><th>70</th><td>5,52</td><td>5,55</td><td>5,58</td><td>5,61</td><td>5,64</td><td>5,67</td><td>5,71</td><td>5,74</td><td>5,77</td><td>5,81</td></tr><tr><th>80</th><td>5,84</td><td>5,88</td><td>5,92</td><td>5,95</td><td>5,99</td><td>6,04</td><td>6,08</td><td>6,13</td><td>6,18</td><td>6,23</td></tr><tr><th>90</th><td>6,28</td><td>6,34</td><td>6,41</td><td>6,48</td><td>6,55</td><td>6,64</td><td>6,75</td><td>6,88</td><td>7,05</td><td>7,33</td></tr><tr><th>99</th><td>7,33</td><td>7,37</td><td>7,41</td><td>7,46</td><td>7,51</td><td>7,58</td><td>7,65</td><td>7,75</td><td>7,88</td><td>8,09</td></tr></tbody></table>|
+| Ccont | Calcula C(x,t)/C<sub>0</sub> a l’equació de font de contaminació contínua sense adsorció del contaminant (1-D)<br>![equation](https://fxtex.codecogs.com/svg.image?%5Cfrac%7BC%28x%2Ct%29%7D%7BC_%7B0%7D%7D%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7Bx-v_%7Bfx%7Dt%7D%7B2%5Csqrt%7BD_%7Bx%7Dt%7D%7D%5Cright%29%2B%5Cexp%20%5Cleft%28%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cright%29%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7Bx%2Bv_%7Bfx%7Dt%7D%7B2%5Csqrt%7BD_%7Bx%7Dt%7D%7D%5Cright%29%5Cright%29%26%20%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cgt%20500%5C%5C%20%5Cfrac%7B1%7D%7B2%7D%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7Bx-v_%7Bfx%7Dt%7D%7B2%5Csqrt%7BD_%7Bx%7Dt%7D%7D%5Cright%29%26%20%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cleq%20500%5Cend%7Bmatrix%7D%5Cright.)<br>distingint si v<sub>fx</sub>·x/D<sub>x</sub> és major o menor que 500. Els paràmetres i el seu ordre són:<ul><li>x</li></ul><ul><li>v<sub>fx</sub></li></ul><ul><li>t</li></ul><ul><li>D<sub>x</sub>  </li></ul>|
+| Ccontad |  Calcula C(x,t)/C<sub>0</sub> a l’equació de font de contaminació contínua amb adsorció del contaminant (1-D)<br>![equation](https://fxtex.codecogs.com/svg.image?%5Cfrac%7BC%28x%2Ct%29%7D%7BC_%7B0%7D%7D%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7D%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7BFx-v_%7Bfx%7Dt%7D%7B2%5Csqrt%7BFD_%7Bx%7Dt%7D%7D%5Cright%29%2B%5Cexp%20%5Cleft%28%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cright%29%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7BFx%2Bv_%7Bfx%7Dt%7D%7B2%5Csqrt%7BFD_%7Bx%7Dt%7D%7D%5Cright%29%5Cright%29%26%20%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cgt%20500%5C%5C%20%5Cfrac%7B1%7D%7B2%7D%5Cmathrm%7Berfc%7D%5Cleft%28%5Cfrac%7BFx-v_%7Bfx%7Dt%7D%7B2%5Csqrt%7BFD_%7Bx%7Dt%7D%7D%5Cright%29%26%20%5Cfrac%7Bv_%7Bfx%7Dx%7D%7BD_%7Bx%7D%7D%5Cleq%20500%5Cend%7Bmatrix%7D%5Cright.)<br>Els paràmetres i el seu ordre són:<ul><li> F</li></ul><ul><li>x</li></ul><ul><li>v<sub>fx</sub></li></ul><ul><li>t</li></ul><ul><li>D<sub>x</sub> </li></ul>|
+| Cs | Calcula la fórmula <br>![equation](https://fxtex.codecogs.com/svg.image?C%5E%7Bs%7D%28x%2Ct%29%3D%5Cfrac%7BM%7D%7B%5Csqrt%7B4%5Cpi%20D_x%20t%7D%7D%5Cexp%7B%5Cleft%28-%5Cfrac%7B%5Cleft%28x-v_%7Bfx%7Dt%20%5Cright%29%5E2%7D%7B4%20D_x%20t%7D%5Cright%29%7D)<br>Els paràmetres i el seu ordre són:<ul><li> M</li></ul><ul><li>D<sub>x</sub></li></ul><ul><li>t</li></ul><ul><li>x</li></ul><ul><li>v<sub>fx</sub>  </li></ul>|
+| Csad | Calcula la fórmula <br>![equation](https://fxtex.codecogs.com/svg.image?C%5E%7Bs%7D%28x%2Ct%29%3D%5Cfrac%7BM%7D%7B%5Csqrt%7B4%5Cpi%20FD_x%20t%7D%7D%5Cexp%7B%5Cleft%28-%5Cfrac%7B%5Cleft%28Fx-v_%7Bfx%7Dt%20%5Cright%29%5E2%7D%7B4%20FD_x%20t%7D%5Cright%29%7D)<br>Els paràmetres i el seu ordre són:<ul><li>  M</li></ul><ul><li>F</li></ul><ul><li>D<sub>x</sub></li></ul><ul><li>t</li></ul><ul><li>x</li></ul><ul><li>v<sub>fx</sub>   </li></ul>|
+| Ctrans | Calcula la fórmula  <br>![equation](https://fxtex.codecogs.com/svg.image?C%28t%29%3D%5Cleft%28C_0-C_%5Cinfty%20%5Cright%29%5Cexp%20%5Cleft%28-%5Cleft%28K%2B%5Cfrac%7BQ%7D%7BV%7D%5Cright%29t%20%5Cright%29%2BC_%5Cinfty%2C%5C%3A%20C_%5Cinfty%3D%5Cfrac%7BE%7D%7BV%5Ccdot%20K%2BQ%7D)<br>Els paràmetres i el seu ordre són:<ul><li> C<sub>0</sub></li></ul><ul><li>E</li></ul><ul><li>V</li></ul><ul><li>K</li></ul><ul><li>Q</li></ul><ul><li>t </li></ul>|
+| Dispersio | Calcula C(x,y,z,H<sub>e</sub>) a l’equació següent <br>![equation](https://fxtex.codecogs.com/svg.image?C%28x%2Cy%2Cz%2CH_e%29%3D%5Cfrac%7BQ%7D%7B2%5Cpi%20u%20%5Csigma_y%5Csigma_z%7D%5Cexp%7B%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7By%7D%7B%5Csigma_y%7D%5Cright%29%5E2%20%5Cright%29%7D%5Cexp%7B%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7Bz-H_e%7D%7B%5Csigma_z%7D%5Cright%29%5E2%20%5Cright%29%7D%2B%5Cexp%7B%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7Bz%2BH_e%7D%7B%5Csigma_z%7D%5Cright%29%5E2%20%5Cright%29%7D)<br>Els paràmetres i el seu ordre són:<ul><li> x</li></ul><ul><li>y</li></ul><ul><li>z</li></ul><ul><li>Q</li></ul><ul><li>u</li></ul><ul><li>H<sub>e</sub></li></ul><ul><li>"A", "B", "C", "D", "E", o "F", l'estabilitat, entre cometes i en majúscula. Això escull a, b c i d automàticament per a calcular les σ </li></ul>|
+| DH | Calcula l’equació de Davidson-Bryant <br>![equation](https://fxtex.codecogs.com/svg.image?%5CDelta%20H%3Dd%5Cleft%28%5Cfrac%7Bu_f%7D%7Bu%7D%5Cright%29%5E%7B1%2C4%7D%5Cleft%281%2B%5Cfrac%7BT_f-T_a%7D%7BT_f%7D%5Cright%29)<br>Els paràmetres i el seu ordre són:<ul><li> d</li></ul><ul><li>u<sub>f</sub></li></ul><ul><li>u</li></ul><ul><li>T<sub>f</sub></li></ul><ul><li>T<sub>a</sub> </li></ul>|
+| dl | Calcula el diàmetre límit de partícula (ciclons) <br>![equation](https://fxtex.codecogs.com/svg.image?d_l%3D%5Csqrt%7B%5Cfrac%7B9b%5Cmu%7D%7B%5Cleft%28%5Crho_s-%5Crho%20%5Cright%29%5Cpi%20n%20u_c%7D%7D)<br>Els paràmetres i el seu ordre són:<ul><li> b</li></ul><ul><li>μ</li></ul><ul><li>ρ<sub>s</sub></li></ul><ul><li>ρ</li></ul><ul><li>n</li></ul><ul><li>u<sub>c</sub> </li></ul>|
+| FuitaInst | Calcula C(x,y,z,H<sub>e</sub>,t) pel model de dispersió per fuita instantània <br>![equation](https://fxtex.codecogs.com/svg.image?C%28x%2Cy%2Cz%2CH_e%2Ct%29%3D%5Cfrac%7BM%7D%7B%5Csqrt%7B%5Cleft%282%5Cpi%20%5Cright%29%5E3%7D%5Csigma_%7Bxi%7D%5Csigma_%7Byi%7D%5Csigma_%7Bzi%7D%7D%5Cexp%20%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7Bx-ut%7D%7B%5Csigma_%7Bxi%7D%7D%5Cright%29%5E%7B2%7D%5Cright%29%5Cexp%20%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7By%7D%7B%5Csigma_%7Byi%7D%7D%5Cright%29%5E%7B2%7D%5Cright%29%5Cleft%28%5Cexp%20%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7Bz-H_e%7D%7B%5Csigma_%7Bzi%7D%7D%5Cright%29%5E%7B2%7D%5Cright%29%2B%5Cexp%20%5Cleft%28-%5Cfrac%7B1%7D%7B2%7D%5Cleft%28%5Cfrac%7Bz%2BH_e%7D%7B%5Csigma_%7Bzi%7D%7D%5Cright%29%5E%7B2%7D%5Cright%29%5Cright%29)<br>Els paràmetres i el seu ordre són:<ul><li> x</li></ul><ul><li>y</li></ul><ul><li>z</li></ul><ul><li>M</li></ul><ul><li>u</li></ul><ul><li>H<sub>e</sub></li></ul><ul><li>t</li></ul><ul><li>"A", "B", "C", "D", "E", o "F", l'estabilitat, entre cometes i en majúscula. Això escull a, b c i d automàticament per a calcular les σ </li></ul>|
+| OD | Calcula la demanda d’oxigen segons l’equació <br>![equation](https://fxtex.codecogs.com/svg.image?OD%28t%29%3DOD_%7B%5Cmathrm%7Bsat%7D%7D-%5Cfrac%7Bk_%7B%5Cmathrm%7BDBO%7D%7DDBO_%7B%5Cmathrm%7Btotal%7D%280%29%7D%7D%7Bk_%7B%5Cmathrm%7Bro%7D%7D-k_%7B%5Cmathrm%7BDBO%7D%7D%7D%5Cleft%28%5Cexp%20%5Cleft%28-k_%7B%5Cmathrm%7BDBO%7D%7Dt%20%5Cright%29-%5Cexp%20%5Cleft%28-k_%7B%5Cmathrm%7Bro%7D%7Dt%20%5Cright%29%5Cright%29-%5Cleft%28OD_%7B%5Cmathrm%7Bsat%7D%7D-OD_%7B0%7D%5Cright%29%5Cexp%20%5Cleft%28-k_%7B%5Cmathrm%7Bro%7D%7Dt%20%5Cright%29)<br>Els paràmetres i el seu ordre són:<ul><li> OD<sub>sat</sub></li></ul><ul><li>k<sub>DBO</sub></li></ul><ul><li>DBO<sub>total(0)</sub></li></ul><ul><li>k<sub>ro</sub></li></ul><ul><li>OD<sub>0</sub></li></ul><ul><li>t </li></ul>|
+| rendsed | Calcula el rendiment d’una cambra de sedimentació segons la fórmula <br>![equation](https://fxtex.codecogs.com/svg.image?%5Ceta%3D0%2C6%20%5Cfrac%7BLd_%7Bp%7D%5E%7B2%7D%5Crho_%7Bp%7DgBN_%7Bc%7D%7D%7B18Q%5Cmu%7D)<br> Els paràmetres i el seu ordre són: <ul><li>L</li></ul><ul><li>d<sub>P</sub></li></ul><ul><li>ρ<sub>P</sub></li></ul><ul><li>g</li></ul><ul><li>B</li></ul><ul><li>N<sub>C</sub></li></ul><ul><li>Q</li></ul><ul><li>μ</li></ul> |
+| ulam | Calcula la velocitat terminal de sedimentació en flux laminar <br>![equation](https://fxtex.codecogs.com/svg.image?u_t%3D%5Cfrac%7Bg%20d_p%5E%7B2%7D%5Cleft%28%5Crho_p-%5Crho%20%5Cright%29%7D%7B18%5Cmu%7D)<br>Els paràmetres i el seu ordre són:<ul><li> g</li></ul><ul><li>d</li></ul><ul><li>ρ<sub>P</sub></li></ul><ul><li>ρ</li></ul><ul><li>μ </li></ul>|
+| utrans | Calcula la velocitat terminal de sedimentació en flux transitori <br>![equation](https://fxtex.codecogs.com/svg.image?u_t%3D%5Cfrac%7Bg%5E%7B0%2C71%7Dd_p%5E%7B1%2C14%7D%5Cleft%28%5Crho_p-%5Crho%20%5Cright%29%5E%7B0%2C71%7D%7D%7B6%2C54%5Crho%5E%7B0%2C29%7D%5Cmu%5E%7B0%2C43%7D%7D)<br>Els paràmetres i el seu ordre són:<ul><li> g</li></ul><ul><li>d</li></ul><ul><li>ρ<sub>P</sub></li></ul><ul><li>ρ</li></ul><ul><li>μ </li></ul>|
+| uturb | Calcula la velocitat terminal de sedimentació en flux turbulent <br>![equation](https://fxtex.codecogs.com/svg.image?u_t%3D%5Csqrt%7B%5Cfrac%7B10g%20d_p%5Cleft%28%5Crho_p-%5Crho%20%5Cright%29%7D%7B3%5Crho%7D%7D)<br>Els paràmetres i el seu ordre són:<ul><li> g</li></ul><ul><li>d</li></ul><ul><li>ρ<sub>P</sub></li></ul><ul><li>ρ </li></ul>|
 
+### [Termotècnia MN](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Termot%C3%A8cnia%20MN.hpprgm)
+Desenvolupat en col·laboració amb en [@BielColl](https://github.com/BielColl).
+| Programa | Explicació |
+| --- | --- |
+| Zeros | Retorna una matriu n per n plena de zeros. Arguments: <ul><li>n, el tamany de la matriu</li></ul> |
+| completaK | Agafa una matriu M que tingui només valors no nuls a la meitat superior a la diagonal (amb la diagonal tota 0) i retorna una matriu simètrica a la donada i als termes de la diagonal, els resultats de la suma de cada fila canviada de signe. Arguments: <ul><li>M</li></ul> |
+| KIdeK | Li hem de passar la matriu K i el nombre de nodes incògnita, n<sub>i</sub>. Retorna la matriu de conductàncies tèrmiques entre els nodes incògnita, KI. Arguments: <ul><li>K</li></ul><ul><li>n<sub>i</sub></li></ul> |
+| KCdeK |  Li hem de passar la matriu K i el nombre de nodes de contorn, n<sub>c</sub>. Retorna la matriu de conductàncies tèrmiques entre els nodes de contorn i els d’incògnita, KC. Arguments: <ul><li>K</li></ul><ul><li>n<sub>c</sub></li></ul> |
+| estac | Utilitza la fórmula KI<sup>-1</sup>(-KC·TC-GV) on TC és un vector columna de les temperatures de contorn i GV és de calor generada a cada node. Arguments:<ul><li>KI</li></ul><ul><li>KC</li></ul><ul><li>TC</li></ul><ul><li>GV</li></ul> |
+| Δtmax | Busca el mínim de totes les C<sub>i</sub>/∑K<sub>ii</sub>, on  C = ρc<sub>p</sub>V, utilitzant la matriu KI i un vector columna C que tingui ρc<sub>p</sub>V de cada node incògnita. Arguments: <ul><li>KI</li></ul><ul><li>C</li></ul> |
+| explicit | Itera n vegades l’expressió TF = (KI-CDT)<sup>-1</sup>·(-CDT·TI-KC·TC-GV) on CDT és tota zeros menys la diagonal, que conté C/Δt de cada node incògnita, i TI és un vector columna de les temperatures inicials dels nodes incògnita. Arguments: <ul><li>KI</li></ul><ul><li>TI</li></ul><ul><li>KC</li></ul><ul><li>TC</li></ul><ul><li>G</li></ul><ul><li>CDT</li></ul><ul><li>n</li></ul> |
+| implicit | Itera n vegades l’expressió TF := (KI-CDT)<sup>-1</sup>·(-CDT·TI-KC·TC-G) on CDT és tota zeros menys la diagonal, que conté C/Δt de cada node incògnita, i TI és un vector columna de les temperatures inicials dels nodes incògnita.  Arguments: <ul><li>KI</li></ul><ul><li>TI</li></ul><ul><li>KC</li></ul><ul><li>TC</li></ul><ul><li>G</li></ul><ul><li>CDT</li></ul><ul><li>n</li></ul> |
+| mixt |  Itera n vegades l’expressió TF = ((1-F)·KI-CDT)<sup>-1</sup>·(-(F·KI+CDT)·TI-KC·TC-G) on CDT és tota zeros menys la diagonal, que conté C/Δt de cada node incògnita, i TI és un vector columna de les temperatures inicials dels nodes incògnita.  Arguments: <ul><li>KI</li></ul><ul><li>TI</li></ul><ul><li>KC</li></ul><ul><li>TC</li></ul><ul><li>G</li></ul><ul><li>CDT</li></ul><ul><li>F</li></ul><ul><li>n</li></ul> |
+| qcontorn | Calcula la potència tèrmica transmesa en un instant determinat amb el node de contorn c (c=1 pel primer node de contorn, etc), que es trobi a temperatura T<sub>c</sub>. També se li ha de proporcionar el vector columna de les temperatures T dels nodes incògnita en l’instant a estudiar, així com la matriu KC. Arguments:<ul><li>KC</li></ul><ul><li>T</li></ul><ul><li>c</li></ul><ul><li>T<sub>c</sub></li></ul> |
+| Eemmag | Retorna l’energia total emmagatzemada en els nodes, donat el vector columna C, el vector columna de temperatures inicials T<sub>i</sub> i el vector columna de temperatures finals T<sub>f</sub>. Per trobar la potència, només cal dividir l’energia pel nombre de Δts entre l’inici i el final. Arguments:<ul><li>C</li></ul><ul><li>T<sub>i</sub></li></ul><ul><li>T<sub>f</sub></li></ul> |
 
-### TMA (Tecnologia del Medi Ambient i Sostenibilitat)
+### [Transports](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/Transports.hpprgm)
+| Programa | Explicació |
+| --- | --- |
+|transelevadors | Retorna el temps de cicle mig d’un transelevador segons l’UNE 58912. T’ensenya també els punts P<sub>1</sub> i P<sub>2</sub>, i els temps de cadascun. Arguments: <ul><li>L</li></ul><ul><li>H</li></ul><ul><li>v<sub>x</sub></li></ul><ul><li>a<sub>x</sub></li></ul><ul><li>v<sub>y</sub></li></ul><ul><li>a<sub>y</sub></li></ul><ul><li>t<sub>01</sub></li></ul> |
+| tWardrop | Retorna el temps de trajecte degut al flux de vehicles segons la fórmula <br>![equation](https://fxtex.codecogs.com/svg.image?t%3D%5Cleft%5C%7B%5Cbegin%7Bmatrix%7Dt_%7B0%7D%5Cleft%281%2B0%2C2%5Cleft%28%5Cfrac%7Bq%7D%7BK%7D%5Cright%29%5E%7B6%7D%5Cright%29%26%20q%5Cleq%20K%5C%5C%20t_%7B0%7D%5Cleft%2815%5Cfrac%7Bq%7D%7BK%7D-13%2C8%5Cright%29%26%20q%5Cgt%20K%5Cend%7Bmatrix%7D%5Cright.) <br> Arguments: <ul><li>t<sub>0</sub></li></ul><ul><li>K</li></ul><ul><li>q</li></ul> |
 
+### [VibMec](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/VibMec.hpprgm) (Vibracions Mecàniques)
+Calcula <br>
+![equation](https://fxtex.codecogs.com/svg.image?%5CPsi%20%5Cleft%28%5Czeta%20%5Cright%29%3D%5Cmathrm%7Batan%7D%5Cfrac%7B%5Czeta%7D%7B%5Csqrt%7B1-%5Czeta%5E2%7D%7D)
 
-### Termotècnia MN
-
-
-### Transports
-
-
-### VibMec (Vibracions Mecàniques)
-
-
-### interpolacio
+### [interpolacio](https://github.com/andreuinyu/upc-geti-muei-hpprime/raw/refs/heads/main/interpolacio.hpprgm)
+Interpolació lineal, calcula <br>
+![equation](https://fxtex.codecogs.com/svg.image?y_%7Bc%7D%3D%5Cleft%28y_%7B2%7D-y_%7B1%7D%5Cright%29%5Cfrac%7Bx_%7Bc%7D-x_%7B1%7D%7D%7Bx_%7B2%7D-x_%7B1%7D%7D%2By_%7B1%7D)<br>
+Donats
+* x<sub>1</sub>
+* x<sub>2</sub>
+* x<sub>c</sub>
+* y<sub>1</sub>
+* y<sub>2</sub>
